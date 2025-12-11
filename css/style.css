@@ -1,0 +1,1715 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans SC', sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #faf7f2;
+    overflow-x: hidden;
+}
+
+/* 莫兰迪色系定义 - 调整为用户要求的颜色 */
+:root {
+    /* 主色调 */
+    --primary-color: #E0F7FA; /* 浅蓝 */
+    --secondary-color: #FFD54F; /* 深鹅黄 */
+    --accent-color: #E0F7FA; /* 浅蓝 */
+    
+    /* 文字颜色 */
+    --text-color: #5d5d5d;
+    --light-text: #8a8a8a;
+    
+    /* 基础背景色 */
+    --background-color: #FAFAFA; /* 米白 */
+    --card-background: #ffffff;
+    
+    /* 阴影和过渡 */
+    --shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    --transition: all 0.3s ease;
+    
+    /* 足球模块专属颜色 */
+    --football-color: #E8F5E9; /* 淡绿 */
+    --football-dark: #C8E6C9;
+    
+    /* 旅游模块专属颜色 */
+    --travel-color: #E0F7FA; /* 淡蓝 */
+    --travel-dark: #B2EBF2;
+    
+    /* 历史模块专属颜色 */
+    --history-color: #F5F5F0; /* 淡棕 */
+    --history-dark: #EFEBE9;
+    
+    /* 专业能力模块专属颜色 */
+    --skills-color: #F3E5F5; /* 淡紫 */
+    --skills-dark: #E1BEE7;
+    
+    /* 个人简介模块专属颜色 */
+    --about-color: #FAFAFA; /* 米白 */
+    
+    /* 纹理透明度 */
+    --texture-opacity: 0.1;
+    
+    /* 文字间距 */
+    --title-letter-spacing: 5px;
+    --text-letter-spacing: 2px;
+}
+
+/* 全局字体设置 */
+body {
+    font-family: 'Open Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    line-height: 1.6; /* 设置行间距为1.6 */
+    color: var(--text-color);
+    background: var(--background-color);
+    background-image: 
+        radial-gradient(circle at 25% 25%, rgba(224, 247, 250, 0.3) 0%, transparent 50%),
+        radial-gradient(circle at 75% 75%, rgba(255, 248, 225, 0.3) 0%, transparent 50%);
+    background-attachment: fixed;
+    background-size: 100% 100%;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* 添加微妙的装饰元素 */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="10" cy="10" r="1" fill="rgba(224, 247, 250, 0.5)"/><circle cx="90" cy="10" r="1" fill="rgba(255, 248, 225, 0.5)"/><circle cx="10" cy="90" r="1" fill="rgba(255, 248, 225, 0.5)"/><circle cx="90" cy="90" r="1" fill="rgba(224, 247, 250, 0.5)"/><circle cx="50" cy="50" r="1" fill="rgba(224, 247, 250, 0.7)"/></svg>');
+    opacity: 0.3;
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* 兴趣爱好相关的背景元素 */
+body::after {
+    content: '';
+    position: fixed;
+    top: 20%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 10c22 0 40 18 40 40S72 90 50 90 10 72 10 50 28 10 50 10zm0 15c-13.8 0-25 11.2-25 25s11.2 25 25 25 25-11.2 25-25-11.2-25-25-25z" fill="rgba(224, 247, 250, 0.1)"/><circle cx="50" cy="50" r="25" fill="none" stroke="rgba(255, 248, 225, 0.2)" stroke-width="2"/><circle cx="50" cy="50" r="10" fill="rgba(224, 247, 250, 0.2)"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: -1;
+    pointer-events: none;
+    transform: rotate(15deg);
+    opacity: 0.6;
+}
+
+/* 旅游相关的背景元素 */
+.main-content::before {
+    content: '';
+    position: fixed;
+    bottom: 10%;
+    left: -5%;
+    width: 200px;
+    height: 200px;
+    background: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M50 15L20 40v40l30 25 30-25V40L50 15zm0 15l20 15v30L50 85 30 65V45l20-15z" fill="rgba(255, 248, 225, 0.1)"/><path d="M50 40l20 15v30L50 85" fill="none" stroke="rgba(224, 247, 250, 0.2)" stroke-width="2"/><path d="M50 40L30 55v30L50 85" fill="none" stroke="rgba(224, 247, 250, 0.2)" stroke-width="2"/><circle cx="50" cy="40" r="5" fill="rgba(255, 248, 225, 0.3)"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Nunito', 'Open Sans', sans-serif;
+    font-weight: 700;
+}
+
+/* Banner 样式 */
+.banner {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: var(--text-color); /* 文字颜色改为深色，更清晰 */
+    padding: 80px 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Banner 柔和波纹纹理 */
+.banner::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0,50 Q25,30 50,50 T100,50" fill="none" stroke="rgba(255,255,255,0.3)" stroke-width="1"/><path d="M0,60 Q25,40 50,60 T100,60" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/><path d="M0,40 Q25,60 50,40 T100,40" fill="none" stroke="rgba(255,255,255,0.2)" stroke-width="1"/></svg>');
+    opacity: 0.5;
+    z-index: 1;
+    background-size: 200px 100px;
+    background-repeat: repeat;
+}
+
+.banner-content {
+    position: relative;
+    z-index: 2;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+/* 个人简介模块背景 - 柔和波纹纹理 */
+.about-section {
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M0,50 Q25,30 50,50 T100,50" fill="none" stroke="rgba(224, 247, 250, 0.2)" stroke-width="1"/><path d="M0,60 Q25,40 50,60 T100,60" fill="none" stroke="rgba(224, 247, 250, 0.1)" stroke-width="1"/></svg>');
+    background-size: 150px 80px;
+    background-repeat: repeat;
+}
+
+/* 足球模块背景 - 简约六边形足球纹理 */
+.hobbies-section .football-item,
+.hobby-category:nth-child(1),
+.skill-category:nth-child(1) {
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polygon points="50,5 90,25 90,75 50,95 10,75 10,25" fill="none" stroke="rgba(232, 245, 233, 0.3)" stroke-width="1"/><polygon points="50,15 80,35 80,65 50,85 20,65 20,35" fill="none" stroke="rgba(232, 245, 233, 0.2)" stroke-width="1"/></svg>');
+    background-size: 80px 80px;
+    background-repeat: repeat;
+}
+
+/* 旅游模块背景 - 细线地图经纬线纹理 */
+.hobbies-section .travel-item,
+.hobby-category:nth-child(2),
+.skill-category:nth-child(2) {
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><line x1="0" y1="0" x2="100" y2="100" stroke="rgba(224, 247, 250, 0.2)" stroke-width="0.5"/><line x1="100" y1="0" x2="0" y2="100" stroke="rgba(224, 247, 250, 0.2)" stroke-width="0.5"/><line x1="0" y1="50" x2="100" y2="50" stroke="rgba(224, 247, 250, 0.3)" stroke-width="0.5"/><line x1="50" y1="0" x2="50" y2="100" stroke="rgba(224, 247, 250, 0.3)" stroke-width="0.5"/></svg>');
+    background-size: 100px 100px;
+    background-repeat: repeat;
+}
+
+/* 历史模块背景 - 古籍印刷纹理 */
+.hobbies-section .history-item,
+.hobby-category:nth-child(3),
+.skill-category:nth-child(3) {
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><line x1="0" y1="20" x2="100" y2="20" stroke="rgba(245, 245, 240, 0.3)" stroke-width="0.5"/><line x1="0" y1="40" x2="100" y2="40" stroke="rgba(245, 245, 240, 0.3)" stroke-width="0.5"/><line x1="0" y1="60" x2="100" y2="60" stroke="rgba(245, 245, 240, 0.3)" stroke-width="0.5"/><line x1="0" y1="80" x2="100" y2="80" stroke="rgba(245, 245, 240, 0.3)" stroke-width="0.5"/><line x1="20" y1="0" x2="20" y2="100" stroke="rgba(245, 245, 240, 0.1)" stroke-width="0.5"/><line x1="80" y1="0" x2="80" y2="100" stroke="rgba(245, 245, 240, 0.1)" stroke-width="0.5"/></svg>');
+    background-size: 50px 50px;
+    background-repeat: repeat;
+}
+
+/* 专业能力模块背景 - 数据图表线条暗纹 */
+.skills-section,
+.skill-category:nth-child(4) {
+    background-image: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polyline points="10,80 30,40 50,60 70,30 90,50" fill="none" stroke="rgba(224, 247, 250, 0.2)" stroke-width="1"/><circle cx="10" cy="80" r="2" fill="rgba(224, 247, 250, 0.3)"/><circle cx="30" cy="40" r="2" fill="rgba(224, 247, 250, 0.3)"/><circle cx="50" cy="60" r="2" fill="rgba(224, 247, 250, 0.3)"/><circle cx="70" cy="30" r="2" fill="rgba(224, 247, 250, 0.3)"/><circle cx="90" cy="50" r="2" fill="rgba(224, 247, 250, 0.3)"/></svg>');
+    background-size: 150px 100px;
+    background-repeat: repeat;
+}
+
+.banner-illustration {
+    margin-bottom: 30px;
+}
+
+.banner-illustration i {
+    font-size: 120px;
+    color: var(--text-color);
+    opacity: 0.9;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.1));
+}
+
+.banner-title {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+    letter-spacing: -0.5px;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    font-family: 'Nunito', sans-serif;
+}
+
+.banner-slogan {
+    font-size: 1.3rem;
+    font-weight: 400;
+    opacity: 0.95;
+    letter-spacing: 1px;
+    font-family: 'Open Sans', sans-serif;
+}
+
+/* 导航栏样式 */
+.navbar {
+    background-color: var(--card-background);
+    box-shadow: var(--shadow);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    transition: var(--transition);
+}
+
+.nav-list {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-item {
+    margin: 0 15px;
+}
+
+.nav-link {
+    display: block;
+    padding: 20px 15px;
+    color: var(--text-color);
+    text-decoration: none;
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background-color: var(--primary-color);
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--primary-color);
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+/* 主内容区 */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 40px 20px;
+}
+
+/* 历史相关的背景元素 */
+.subpage-container::before {
+    content: '';
+    position: absolute;
+    top: 20%;
+    right: 5%;
+    width: 150px;
+    height: 150px;
+    background: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect x="15" y="20" width="70" height="60" rx="5" fill="rgba(224, 247, 250, 0.05)"/><rect x="25" y="30" width="15" height="40" rx="2" fill="rgba(255, 248, 225, 0.1)"/><rect x="45" y="30" width="30" height="40" rx="2" fill="rgba(224, 247, 250, 0.1)"/><line x1="25" y1="45" x2="75" y2="45" stroke="rgba(255, 248, 225, 0.2)" stroke-width="2"/><line x1="25" y1="55" x2="75" y2="55" stroke="rgba(224, 247, 250, 0.2)" stroke-width="2"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+    z-index: -1;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* 通用区块样式 */
+.section {
+    background: linear-gradient(135deg, var(--card-background), rgba(255, 255, 255, 0.95));
+    border-radius: 15px;
+    padding: 40px;
+    margin-bottom: 40px;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+    display: flex;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.5);
+    position: relative;
+    overflow: hidden;
+}
+
+.section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 10% 10%, rgba(224, 247, 250, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 90% 90%, rgba(255, 248, 225, 0.1) 0%, transparent 50%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+/* 足球模块 - 六边形倒角 */
+.hobbies-section .football-item,
+.hobby-category:nth-child(1) {
+    border-radius: 0;
+    clip-path: polygon(20% 0%, 80% 0%, 100% 20%, 100% 80%, 80% 100%, 20% 100%, 0% 80%, 0% 20%);
+}
+
+/* 旅游模块 - 地图指针形状切角 */
+.hobbies-section .travel-item,
+.hobby-category:nth-child(2) {
+    border-radius: 15px;
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 70% 100%, 50% 90%, 30% 100%, 0% 100%);
+}
+
+/* 历史模块 - 卷轴式弧形边角 */
+.hobbies-section .history-item,
+.hobby-category:nth-child(3) {
+    border-radius: 15px 15px 50% 50% / 20px 20px 80% 80%;
+}
+
+/* 专业能力模块 - 圆角 + 数据图表线条暗纹 */
+.skills-section .skill-item,
+.skill-category:nth-child(4) {
+    position: relative;
+}
+
+.skills-section .skill-item::after,
+.skill-category:nth-child(4)::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><polyline points="10,80 30,40 50,60 70,30 90,50" fill="none" stroke="rgba(224, 247, 250, 0.1)" stroke-width="1"/></svg>');
+    background-size: 200px 150px;
+    background-repeat: repeat;
+    opacity: 0.5;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+    background: linear-gradient(135deg, var(--card-background), rgba(255, 255, 255, 1));
+}
+
+.section-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+.section-left {
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.section-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    font-size: 30px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.section-right {
+    flex: 1;
+}
+
+.section-title {
+    font-size: 2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 15px;
+    position: relative;
+    display: inline-block;
+}
+
+.section-title::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 50px;
+    height: 3px;
+    background-color: var(--primary-color);
+    border-radius: 2px;
+}
+
+.section-description {
+    color: var(--light-text);
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+    line-height: 1.8;
+}
+
+/* 个人简介样式 */
+.section-details {
+    margin-bottom: 30px;
+}
+
+.section-details p {
+    margin-bottom: 10px;
+    font-size: 1.05rem;
+    color: var(--text-color);
+}
+
+.section-details strong {
+    color: var(--primary-color);
+    font-weight: 600;
+}
+
+/* 兴趣爱好样式 */
+.hobbies-list {
+    list-style: none;
+    margin-bottom: 30px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+}
+
+.hobby-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    background-color: var(--accent-color);
+    border-radius: 10px;
+    color: var(--text-color);
+    font-weight: 500;
+    transition: var(--transition);
+    position: relative;
+    overflow: hidden;
+}
+
+/* 模块标题前添加迷你兴趣图标 */
+.hobby-item::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 5px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+}
+
+/* 足球模块迷你图标 */
+.hobby-item:nth-child(1)::before {
+    background-color: var(--football-color);
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+}
+
+/* 旅游模块迷你图标 */
+.hobby-item:nth-child(2)::before {
+    background-color: var(--travel-color);
+    clip-path: polygon(0% 0%, 100% 50%, 0% 100%, 20% 50%);
+}
+
+/* 历史模块迷你图标 */
+.hobby-item:nth-child(3)::before {
+    background-color: var(--history-color);
+    clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%);
+}
+
+.hobby-link {
+    display: flex;
+    align-items: center;
+    color: var(--text-color);
+    text-decoration: none;
+    width: 100%;
+    transition: var(--transition);
+    padding-left: 10px;
+}
+
+.hobby-link:hover {
+    color: var(--primary-color);
+    transform: translateX(10px);
+}
+
+/* 兴趣主题定制图标 */
+.hobby-link i {
+    margin-right: 15px;
+    font-size: 1.2rem;
+    transition: var(--transition);
+    position: relative;
+}
+
+/* 足球模块 - 简化足球轮廓 + 战术线组合图标 */
+.hobby-item:nth-child(1) .hobby-link i {
+    color: var(--football-color);
+    position: relative;
+}
+
+.hobby-item:nth-child(1) .hobby-link i::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translate(-50%, -50%);
+    background: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><circle cx="10" cy="10" r="8" fill="none" stroke="rgba(232, 245, 233, 0.8)" stroke-width="1"/><line x1="10" y1="2" x2="10" y2="18" stroke="rgba(232, 245, 233, 0.8)" stroke-width="1"/><line x1="2" y1="10" x2="18" y2="10" stroke="rgba(232, 245, 233, 0.8)" stroke-width="1"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* 旅游模块 - 地图指针 + 路线轨迹图标 */
+.hobby-item:nth-child(2) .hobby-link i {
+    color: var(--travel-color);
+}
+
+.hobby-item:nth-child(2) .hobby-link i::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translate(-50%, -50%);
+    background: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><path d="M10,2 L15,10 L10,18 L5,10 Z" fill="rgba(224, 247, 250, 0.8)"/><path d="M10,10 Q13,7 17,5" fill="none" stroke="rgba(224, 247, 250, 0.8)" stroke-width="1"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* 历史模块 - 古籍 + 印章轮廓图标 */
+.hobby-item:nth-child(3) .hobby-link i {
+    color: var(--history-color);
+}
+
+.hobby-item:nth-child(3) .hobby-link i::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    transform: translate(-50%, -50%);
+    background: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><rect x="3" y="3" width="14" height="14" rx="2" fill="none" stroke="rgba(245, 245, 240, 0.8)" stroke-width="1"/><rect x="8" y="8" width="4" height="4" rx="1" fill="rgba(245, 245, 240, 0.8)"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+.hobby-link:hover i {
+    transform: scale(1.1);
+}
+
+.hobby-item:hover {
+    transform: translateX(10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* 足球模块悬停效果 */
+.hobby-item:nth-child(1):hover {
+    background-color: var(--football-color);
+    color: var(--text-color);
+}
+
+/* 足球模块 - 图片 hover 时旋转的足球轮廓动画 */
+.hobby-item:nth-child(1) .image-item:hover img {
+    position: relative;
+}
+
+.hobby-item:nth-child(1) .image-item:hover img::after {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    border: 2px solid var(--football-color);
+    border-radius: 50%;
+    animation: rotate 300ms linear infinite;
+}
+
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* 旅游模块悬停效果 */
+.hobby-item:nth-child(2):hover {
+    background-color: var(--travel-color);
+    color: var(--text-color);
+}
+
+/* 旅游模块 - 图片 hover 时从中心向外扩散的路线轨迹动画 */
+.hobby-item:nth-child(2) .image-item:hover img {
+    position: relative;
+}
+
+.hobby-item:nth-child(2) .image-item:hover img::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border: 2px solid var(--travel-color);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    animation: pulse 400ms ease-out forwards;
+}
+
+@keyframes pulse {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 1;
+    }
+    100% {
+        width: 200%;
+        height: 200%;
+        opacity: 0;
+    }
+}
+
+/* 历史模块悬停效果 */
+.hobby-item:nth-child(3):hover {
+    background-color: var(--history-color);
+    color: var(--text-color);
+}
+
+/* 历史模块 - 图片 hover 时卷轴展开式淡入效果 */
+.hobby-item:nth-child(3) .image-item:hover img {
+    animation: fadeInFromRight 300ms ease-out;
+}
+
+@keyframes fadeInFromRight {
+    from {
+        opacity: 0;
+        transform: translateX(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* 分隔线样式 - 足球缝线样式的虚线 */
+.hobbies-list::after {
+    content: '';
+    display: block;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--football-color), var(--football-color) 5px, transparent 5px, transparent 10px);
+    margin: 30px 0;
+    width: 100%;
+}
+
+/* 文字效果优化 */
+h1, h2, h3, h4, h5, h6 {
+    letter-spacing: var(--title-letter-spacing);
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+p {
+    letter-spacing: var(--text-letter-spacing);
+}
+
+/* 图片滤镜效果 */
+/* 足球模块图片 - 淡绿柔光滤镜 */
+.hobby-category:nth-child(1) .image-item img {
+    filter: sepia(10%) saturate(80%) contrast(90%) brightness(105%) hue-rotate(10deg);
+}
+
+/* 旅游模块图片 - 淡蓝清新滤镜 */
+.hobby-category:nth-child(2) .image-item img {
+    filter: sepia(5%) saturate(70%) contrast(95%) brightness(105%) hue-rotate(180deg);
+}
+
+/* 历史模块图片 - 淡棕复古滤镜 */
+.hobby-category:nth-child(3) .image-item img {
+    filter: sepia(20%) saturate(60%) contrast(90%) brightness(100%) hue-rotate(-10deg);
+}
+
+/* 专业能力样式 */
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.skill-item {
+    padding: 25px;
+    background-color: var(--accent-color);
+    border-radius: 12px;
+    transition: var(--transition);
+    border-left: 4px solid var(--primary-color);
+}
+
+.skill-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+    background-color: var(--secondary-color);
+}
+
+.skill-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.skill-description {
+    color: var(--light-text);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+/* 按钮样式 - 优化为用户要求的样式 */
+.btn-more {
+    display: inline-block;
+    padding: 12px 30px;
+    background-color: var(--primary-color); /* 默认颜色与主色一致 */
+    color: var(--text-color); /* 文字颜色改为深色 */
+    text-decoration: none;
+    border-radius: 8px; /* 圆角半径8px */
+    font-weight: 600;
+    font-size: 1rem;
+    transition: var(--transition);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05); /* 轻微阴影效果 */
+    position: relative;
+    overflow: hidden;
+    font-family: 'Open Sans', sans-serif;
+}
+
+.btn-more:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1); /* 加深阴影效果 */
+}
+
+.btn-more i {
+    margin-left: 10px;
+    transition: var(--transition);
+}
+
+.btn-more:hover i {
+    transform: translateX(5px);
+}
+
+/* 足球模块按钮 - 六边形 */
+.hobby-category:nth-child(1) .btn-more {
+    border-radius: 0;
+    clip-path: polygon(20% 0%, 80% 0%, 100% 50%, 80% 100%, 20% 100%, 0% 50%);
+    background-color: var(--football-color);
+}
+
+.hobby-category:nth-child(1) .btn-more:hover {
+    background-color: var(--football-dark);
+}
+
+/* 旅游模块按钮 - 地图指针形状 */
+.hobby-category:nth-child(2) .btn-more {
+    clip-path: polygon(0% 0%, 100% 50%, 0% 100%, 20% 50%);
+    background-color: var(--travel-color);
+    padding: 12px 25px 12px 40px;
+}
+
+.hobby-category:nth-child(2) .btn-more:hover {
+    background-color: var(--travel-dark);
+}
+
+/* 历史模块按钮 - 卷轴手柄形状 */
+.hobby-category:nth-child(3) .btn-more {
+    border-radius: 50% 15px 15px 50% / 50% 50% 50% 50%;
+    background-color: var(--history-color);
+    padding: 12px 30px 12px 40px;
+}
+
+.hobby-category:nth-child(3) .btn-more:hover {
+    background-color: var(--history-dark);
+}
+
+/* 专业能力模块按钮 - 数据图表柱状形 */
+.skill-category .btn-more {
+    border-radius: 8px;
+    background-color: var(--skills-color);
+    position: relative;
+}
+
+.skill-category .btn-more:hover {
+    background-color: var(--skills-dark);
+}
+
+.skill-category .btn-more::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    right: 30px;
+    width: 20px;
+    height: 20px;
+    transform: translateY(-50%);
+    background: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20"><rect x="3" y="10" width="4" height="10" fill="rgba(255,255,255,0.5)"/><rect x="9" y="5" width="4" height="15" fill="rgba(255,255,255,0.7)"/><rect x="15" y="12" width="4" height="8" fill="rgba(255,255,255,0.6)"/></svg>');
+    background-size: contain;
+    background-repeat: no-repeat;
+}
+
+/* 页脚样式 */
+.footer {
+    background-color: var(--card-background);
+    padding: 40px 20px;
+    text-align: center;
+    border-top: 1px solid #eee;
+    margin-top: 60px;
+    position: relative;
+}
+
+/* 页面底部兴趣符号装饰条 */
+.footer::before {
+    content: '';
+    position: absolute;
+    bottom: 100%;
+    left: 0;
+    right: 0;
+    height: 20px;
+    background: 
+        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 20"><g transform="translate(10,10)"><polygon points="0,-5 5,0 0,5 -5,0" fill="rgba(232, 245, 233, 0.3)"/><polygon points="30,-5 35,0 30,5 25,0" fill="rgba(224, 247, 250, 0.3)"/><polygon points="60,-5 65,0 60,5 55,0" fill="rgba(245, 245, 240, 0.3)"/><polygon points="90,-5 95,0 90,5 85,0" fill="rgba(243, 229, 245, 0.3)"/><polygon points="120,-5 125,0 120,5 115,0" fill="rgba(232, 245, 233, 0.3)"/><polygon points="150,-5 155,0 150,5 145,0" fill="rgba(224, 247, 250, 0.3)"/><polygon points="180,-5 185,0 180,5 175,0" fill="rgba(245, 245, 240, 0.3)"/></g></svg>');
+    background-size: 100% 100%;
+    background-repeat: repeat-x;
+    opacity: 0.7;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-content p {
+    color: var(--light-text);
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+}
+
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-link {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 45px;
+    height: 45px;
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    border-radius: 50%;
+    font-size: 1.2rem;
+    transition: var(--transition);
+    text-decoration: none;
+}
+
+.social-link:hover {
+    transform: translateY(-3px);
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+/* 子页面通用样式 */
+.subpage-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 60px 20px;
+}
+
+.subpage-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.subpage-title {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-color);
+    margin-bottom: 20px;
+    position: relative;
+    display: inline-block;
+}
+
+.subpage-title::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 4px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 2px;
+}
+
+.subpage-description {
+    font-size: 1.2rem;
+    color: var(--light-text);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* 子页面内容样式 */
+.subpage-content {
+    background-color: var(--card-background);
+    border-radius: 15px;
+    padding: 50px;
+    box-shadow: var(--shadow);
+}
+
+/* 返回首页按钮 */
+.btn-back {
+    display: inline-block;
+    padding: 10px 25px;
+    background-color: var(--accent-color);
+    color: var(--text-color);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: 500;
+    transition: var(--transition);
+    margin-bottom: 30px;
+    font-size: 0.95rem;
+}
+
+.btn-back:hover {
+    background-color: var(--primary-color);
+    color: white;
+    transform: translateX(-5px);
+}
+
+.btn-back i {
+    margin-right: 10px;
+}
+
+/* 个人简介子页面样式 */
+.about-detail {
+    margin-bottom: 50px;
+}
+
+.detail-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 25px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.detail-title::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 5px;
+    height: 30px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 2px;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.info-item {
+    padding: 15px 20px;
+    background-color: var(--accent-color);
+    border-radius: 10px;
+    font-size: 1.1rem;
+    transition: var(--transition);
+}
+
+.info-item:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-item {
+    display: flex;
+    margin-bottom: 40px;
+    position: relative;
+    padding-left: 40px;
+}
+
+.timeline-item::before {
+    content: '';
+    position: absolute;
+    left: 15px;
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: var(--primary-color);
+}
+
+.timeline-year {
+    flex-shrink: 0;
+    width: 120px;
+    font-weight: 600;
+    color: var(--primary-color);
+    font-size: 1.2rem;
+    margin-right: 30px;
+    position: relative;
+}
+
+.timeline-year::after {
+    content: '';
+    position: absolute;
+    right: -38px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 12px;
+    height: 12px;
+    background-color: var(--primary-color);
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 0 0 2px var(--primary-color);
+}
+
+.timeline-content {
+    flex: 1;
+    background-color: var(--accent-color);
+    padding: 25px;
+    border-radius: 10px;
+    transition: var(--transition);
+}
+
+.timeline-content:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.timeline-content h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.timeline-content p {
+    margin-bottom: 10px;
+    color: var(--light-text);
+    line-height: 1.7;
+}
+
+.traits-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+}
+
+.trait-item {
+    text-align: center;
+    padding: 30px 20px;
+    background-color: var(--accent-color);
+    border-radius: 15px;
+    transition: var(--transition);
+}
+
+.trait-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    background-color: var(--primary-color);
+    color: white;
+}
+
+.trait-item i {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: var(--primary-color);
+    transition: var(--transition);
+}
+
+.trait-item:hover i {
+    color: white;
+    transform: scale(1.1);
+}
+
+.trait-item h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--text-color);
+    transition: var(--transition);
+}
+
+.trait-item:hover h3 {
+    color: white;
+}
+
+.trait-item p {
+    color: var(--light-text);
+    transition: var(--transition);
+}
+
+.trait-item:hover p {
+    color: rgba(255, 255, 255, 0.9);
+}
+
+/* 兴趣爱好子页面样式 */
+.hobby-category {
+    margin-bottom: 50px;
+}
+
+.category-title {
+    font-size: 1.8rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.category-title i {
+    color: var(--primary-color);
+    font-size: 2rem;
+}
+
+.hobby-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.hobby-item-detail {
+    background-color: var(--accent-color);
+    padding: 30px;
+    border-radius: 15px;
+    transition: var(--transition);
+}
+
+.hobby-item-detail:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    background-color: var(--secondary-color);
+}
+
+.hobby-item-detail h3 {
+    font-size: 1.4rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    color: var(--text-color);
+}
+
+.hobby-item-detail p {
+    margin-bottom: 12px;
+    color: var(--light-text);
+    line-height: 1.7;
+}
+
+/* 专业能力子页面样式 */
+.skill-category {
+    margin-bottom: 50px;
+}
+
+.skill-content {
+    margin-bottom: 40px;
+}
+
+.skill-item-detail {
+    margin-bottom: 40px;
+}
+
+.skill-item-detail h3 {
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 25px;
+}
+
+.skill-level {
+    display: flex;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 20px;
+}
+
+.skill-name {
+    flex-shrink: 0;
+    width: 120px;
+    font-weight: 500;
+    color: var(--text-color);
+}
+
+.skill-bar {
+    flex: 1;
+    height: 12px;
+    background-color: #e0e0e0;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+}
+
+.skill-progress {
+    height: 100%;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    border-radius: 6px;
+    transition: width 1s ease;
+    position: relative;
+}
+
+.skill-progress::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+    animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+    0% {
+        transform: translateX(-100%);
+    }
+    100% {
+        transform: translateX(100%);
+    }
+}
+
+.skill-percentage {
+    flex-shrink: 0;
+    width: 60px;
+    font-weight: 600;
+    color: var(--primary-color);
+    text-align: right;
+}
+
+.tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 15px;
+}
+
+.tool-item {
+    padding: 12px 20px;
+    background-color: var(--accent-color);
+    border-radius: 25px;
+    text-align: center;
+    font-weight: 500;
+    color: var(--text-color);
+    transition: var(--transition);
+    font-size: 0.95rem;
+}
+
+.tool-item:hover {
+    transform: translateY(-3px);
+    background-color: var(--primary-color);
+    color: white;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.project-item {
+    background-color: var(--accent-color);
+    padding: 35px;
+    border-radius: 15px;
+    margin-bottom: 35px;
+    transition: var(--transition);
+    border-left: 5px solid var(--primary-color);
+}
+
+.project-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    background-color: var(--secondary-color);
+}
+
+.project-item h3 {
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--text-color);
+    margin-bottom: 10px;
+}
+
+.project-time {
+    font-weight: 500;
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    font-size: 1.1rem;
+}
+
+.project-description {
+    margin-bottom: 20px;
+    color: var(--light-text);
+    line-height: 1.8;
+}
+
+.project-achievements {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.project-achievements li {
+    padding: 10px 0 10px 30px;
+    position: relative;
+    color: var(--light-text);
+    line-height: 1.7;
+    margin-bottom: 10px;
+}
+
+.project-achievements li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    top: 10px;
+    color: var(--secondary-color);
+    font-weight: bold;
+    font-size: 1.2rem;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .banner-title {
+        font-size: 2.2rem;
+    }
+    
+    .banner-slogan {
+        font-size: 1.1rem;
+    }
+    
+    .nav-item {
+        margin: 0 10px;
+    }
+    
+    .nav-link {
+        padding: 15px 10px;
+        font-size: 0.9rem;
+    }
+    
+    .section {
+        padding: 30px 20px;
+    }
+    
+    .section-content {
+        flex-direction: column;
+        gap: 30px;
+    }
+    
+    .section-left {
+        align-items: center;
+    }
+    
+    .section-right {
+        text-align: center;
+    }
+    
+    .section-title::after {
+        left: 50%;
+        transform: translateX(-50%);
+    }
+    
+    .hobbies-list {
+        grid-template-columns: 1fr;
+    }
+    
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .subpage-container {
+        padding: 40px 20px;
+    }
+    
+    .subpage-content {
+        padding: 30px;
+    }
+    
+    .subpage-title {
+        font-size: 2rem;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .timeline-item {
+        flex-direction: column;
+        padding-left: 0;
+    }
+    
+    .timeline-year {
+        margin-right: 0;
+        margin-bottom: 15px;
+        width: auto;
+    }
+    
+    .timeline-year::after {
+        display: none;
+    }
+    
+    .timeline-item::before {
+        display: none;
+    }
+    
+    .trait-item {
+        grid-template-columns: 1fr;
+    }
+    
+    .hobby-content {
+        grid-template-columns: 1fr;
+    }
+    
+    .skill-level {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+    
+    .skill-name {
+        width: auto;
+    }
+    
+    .skill-percentage {
+        width: auto;
+    }
+    
+    .tools-grid {
+        grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    }
+}
+
+@media (max-width: 480px) {
+    .banner-title {
+        font-size: 1.8rem;
+    }
+    
+    .banner-slogan {
+        font-size: 1rem;
+    }
+    
+    .nav-list {
+        flex-wrap: wrap;
+    }
+    
+    .nav-item {
+        margin: 5px;
+    }
+    
+    .main-content {
+        padding: 20px 15px;
+    }
+    
+    .section {
+        padding: 25px 15px;
+        margin-bottom: 25px;
+    }
+    
+    .section-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 24px;
+    }
+    
+    .section-title {
+        font-size: 1.5rem;
+    }
+    
+    .section-description {
+        font-size: 1rem;
+    }
+    
+    .detail-title {
+        font-size: 1.5rem;
+    }
+    
+    .category-title {
+        font-size: 1.5rem;
+    }
+    
+    .hobby-item-detail,
+    .project-item {
+        padding: 25px 20px;
+    }
+    
+    .skill-item-detail h3 {
+        font-size: 1.3rem;
+    }
+}
+
+/* 移动端适配 - 兴趣主题元素优化 */
+@media (max-width: 768px) {
+    /* 缩小装饰元素 */
+    body::before, body::after, .main-content::before, .subpage-container::before {
+        transform: scale(0.5);
+    }
+    
+    /* 简化动画效果 */
+    @keyframes rotate {
+        from { transform: rotate(0deg); }
+        to { transform: rotate(0deg); }
+    }
+    
+    /* 简化边角装饰 */
+    .hobbies-section .football-item,
+    .hobby-category:nth-child(1) {
+        border-radius: 15px;
+        clip-path: none;
+    }
+    
+    .hobbies-section .travel-item,
+    .hobby-category:nth-child(2) {
+        border-radius: 15px;
+        clip-path: none;
+    }
+    
+    /* 简化按钮形状 */
+    .hobby-category .btn-more {
+        border-radius: 8px;
+        clip-path: none;
+        padding: 10px 20px;
+    }
+    
+    /* 缩小图标 */
+    .hobby-link i {
+        font-size: 1rem;
+    }
+    
+    /* 移除复杂背景纹理 */
+    .hobbies-section .hobby-item,
+    .hobby-category {
+        background-image: none;
+    }
+}
+
+/* 图片网格布局样式 */
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.image-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: transform 0.3s ease;
+}
+
+.image-item:hover {
+    transform: translateY(-5px);
+}
+
+.grid-image {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+.grid-image:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+    transform: scale(1.02);
+}
+
+.image-caption {
+    margin-top: 10px;
+    font-family: 'Open Sans', sans-serif;
+    color: #5d5d5d; /* 深灰色 */
+    font-size: 0.9rem;
+    text-align: center;
+    line-height: 1.5;
+    max-width: 100%;
+    word-wrap: break-word;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .image-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+    
+    .grid-image {
+        height: 160px;
+    }
+}
+
+/* 图片放大模态框样式 */
+.image-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.9);
+    z-index: 9999;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.image-modal.active {
+    display: flex;
+    opacity: 1;
+}
+
+.modal-content {
+    max-width: 90%;
+    max-height: 90%;
+    object-fit: contain;
+    border-radius: 8px;
+    animation: modalFadeIn 0.3s ease;
+}
+
+@keyframes modalFadeIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 20px;
+    right: 30px;
+    color: white;
+    font-size: 35px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10000;
+}
+
+.modal-close:hover {
+    color: #ccc;
+    transform: rotate(90deg);
+}
+
+/* 使可点击图片有指针样式 */
+.grid-image {
+    cursor: pointer;
+}
